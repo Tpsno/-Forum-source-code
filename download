@@ -1,0 +1,83 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+
+
+# ===== Block direct access to sensitive directories =====
+# sys/  - 仅服务端 include，外部不可访问
+# _setup/ - 仅放行安装向导 index.php，其余文件（SQL/升级脚本等）禁止外部访问
+RedirectMatch 403 ^/sys/.*$
+RedirectMatch 403 ^/_setup/(?!index\.php$|$).*$
+
+# ===== Block sensitive file types =====
+<FilesMatch "\.(sql|log|md|htaccess|ini|json|lock)$">
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "(composer\.json|composer\.lock|\.gitignore|\.env|wp-config)">
+    Deny from all
+</FilesMatch>
+
+# ===== Anti-scanning: block vulnerability scanner User-Agents =====
+SetEnvIfNoCase User-Agent "acunetix" block_bot
+SetEnvIfNoCase User-Agent "nikto" block_bot
+SetEnvIfNoCase User-Agent "sqlmap" block_bot
+SetEnvIfNoCase User-Agent "nessus" block_bot
+SetEnvIfNoCase User-Agent "nmap" block_bot
+SetEnvIfNoCase User-Agent "burpsuite" block_bot
+SetEnvIfNoCase User-Agent "wpscan" block_bot
+SetEnvIfNoCase User-Agent "hydra" block_bot
+SetEnvIfNoCase User-Agent "dirbuster" block_bot
+SetEnvIfNoCase User-Agent "gobuster" block_bot
+SetEnvIfNoCase User-Agent "fuzz" block_bot
+SetEnvIfNoCase User-Agent "zgrab" block_bot
+SetEnvIfNoCase User-Agent "masscan" block_bot
+SetEnvIfNoCase User-Agent "whatweb" block_bot
+SetEnvIfNoCase User-Agent "jaascois" block_bot
+SetEnvIfNoCase User-Agent "libwww-perl" block_bot
+SetEnvIfNoCase User-Agent "python-requests" block_bot
+SetEnvIfNoCase User-Agent "python-urllib" block_bot
+SetEnvIfNoCase User-Agent "scrapy" block_bot
+SetEnvIfNoCase User-Agent "zgrab" block_bot
+
+<IfModule mod_authz_core.c>
+    <RequireAll>
+        Require all granted
+        Require not env block_bot
+    </RequireAll>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    Order Allow,Deny
+    Allow from all
+    Deny from env=block_bot
+</IfModule>
+
+# ===== Block access to config/backup files =====
+<FilesMatch "^(config\.php|database\.php|settings\.php|\.user\.ini)$">
+    Deny from all
+</FilesMatch>
+
+# ===== Prevent directory listing =====
+Options -Indexes
+
+# ===== Hide PHP version =====
+Header unset X-Powered-By
+
+# ===== Extra security headers =====
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ===== Block requests without User-Agent (common bot behavior) =====
+RewriteCond %{HTTP_USER_AGENT} ^$
+RewriteRule .* - [F,L]
+
+# ===== Block requests with suspicious query strings =====
+RewriteCond %{QUERY_STRING} (\.\./|\./|union.*select|select.*from|insert.*into|drop.*table|exec\(|system\(|passthru\() [NC]
+RewriteRule .* - [F,L]

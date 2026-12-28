@@ -1,0 +1,147 @@
+/* Account pages — scoped to preserve the rest of the forum. */
+.account-shell { max-width: 1240px; padding-top: 34px; }
+.account-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.account-eyebrow { color: var(--nd-blue); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 9px; }
+.account-heading h1 { font-size: 27px; margin: 0 0 7px; }
+.account-muted { color: #989ba6; font-size: 13px; }
+.account-heading p { margin-bottom: 0; }
+.account-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 24px; }
+.account-sidebar { position: sticky; top: 86px; border: 1px solid var(--border-soft); border-radius: 18px; background: rgba(17,18,23,.72); padding: 20px 12px 13px; }
+.account-sidebar-label { margin: 0 12px 10px; font-size: 11px; color: #888c99; font-weight: 500; letter-spacing: .06em; }
+.account-sidebar-label:not(:first-child) { margin-top: 22px; }
+.account-nav-link { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 10px 12px; border-radius: 9px; color: #a6aab5; font-size: 13px; margin-top: 3px; }
+.account-nav-link svg { width: 17px; height: 17px; flex: 0 0 auto; opacity: .8; }
+.account-nav-link:hover { background: rgba(255,255,255,.045); color: #fff; }
+.account-nav-link[aria-current="page"] { color: #b6caff; background: rgba(78,125,255,.13); }
+.account-nav-link .msg-badge { margin-left: auto; }
+.account-main { min-width: 0; }
+.account-panel { background: linear-gradient(125deg,rgba(23,25,33,.86),rgba(15,16,21,.86)); border: 1px solid rgba(255,255,255,.095); border-radius: 18px; padding: 25px; }
+.account-main > * + * { margin-top: 20px; }
+.account-hero { display: flex; align-items: center; gap: 21px; padding: 28px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 100% 0,rgba(78,125,255,.14),transparent 68%),linear-gradient(120deg,#191c27,#101116); }
+.account-avatar { width: 76px; height: 76px; border-radius: 23px; object-fit: cover; flex-shrink: 0; display: block; border: 1px solid rgba(158,184,255,.25); }
+.account-avatar-fallback { display: grid; place-items: center; font-size: 30px; font-weight: 500; color: #c3d3ff; background: linear-gradient(140deg,#283960,#182137); }
+.account-avatar-link { border-radius: 23px; flex-shrink: 0; }
+.account-avatar-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.account-identity { min-width: 0; flex: 1; }
+.account-identity h2 { font-size: 25px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.account-identity > p { margin-bottom: 10px; overflow-wrap: anywhere; color: #999fab; font-size: 13px; }
+.account-badges { display: flex; flex-wrap: wrap; gap: 7px; }
+.account-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid rgba(158,184,255,.18); border-radius: 7px; color: #adc3ff; background: rgba(78,125,255,.07); font-size: 11px; }
+.account-badge-active { color: #8ad9bb; border-color: rgba(110,231,183,.13); background: rgba(110,231,183,.045); }
+.account-badge-active::before { content: ""; width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+.account-hero .btn { flex-shrink: 0; font-size: 12px; }
+.account-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.account-stat { min-width: 0; display: block; padding: 18px; border: 1px solid rgba(255,255,255,.085); border-radius: 14px; background: rgba(19,20,26,.75); color: inherit; }
+.account-stat-top { display: flex; justify-content: space-between; gap: 5px; align-items: center; color: #9298a7; font-size: 12px; }
+.account-stat svg { color: #89a8ff; width: 16px; height: 16px; }
+.account-stat strong { display: block; margin-top: 12px; font-size: 26px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.account-columns { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; }
+.account-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 21px; }
+.account-panel-heading h2, .account-panel-heading h3 { font-size: 15px; margin: 0; }
+.account-panel-heading > a { font-size: 12px; color: #9eb8ff; }
+.account-details { margin: 0; }
+.account-detail { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 15px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.055); font-size: 12px; }
+.account-detail:first-child { padding-top: 0; }
+.account-detail:last-child { border-bottom: 0; padding-bottom: 0; }
+.account-detail dt { color: #9398a5; }
+.account-detail dd { margin: 0; text-align: right; color: #e0e3ec; overflow-wrap: anywhere; }
+.account-detail dd.is-active { color: #8ad9bb; }
+.account-stack > * + * { margin-top: 20px; }
+.account-vip { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-vip .account-badge { padding: 7px 9px; }
+.account-empty { display: flex; align-items: center; gap: 13px; color: #9a9fac; font-size: 12px; }
+.account-empty > svg { width: 31px; height: 31px; color: #7886a7; flex-shrink: 0; }
+.account-empty p { margin: 0 0 4px; }
+.account-empty a { font-size: 12px; }
+.account-shortcuts { display: grid; gap: 10px; }
+.account-shortcut { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,.025); color: #d3d7e0; }
+.account-shortcut:hover { background: rgba(78,125,255,.08); }
+.account-shortcut > svg:first-child { color: #9eb8ff; }
+.account-shortcut > svg:last-child { margin-left: auto; width: 15px; height: 15px; color: #7c8393; }
+.account-shortcut strong { font-size: 12px; display: block; margin-bottom: 3px; }
+.account-shortcut small { font-size: 11px; color: #9096a4; }
+.account-activity-list { list-style: none; margin: 0; padding: 0; }
+.account-activity-list li + li { border-top: 1px solid rgba(255,255,255,.06); }
+.account-activity-list a { display: flex; align-items: center; gap: 15px; padding: 13px 0; }
+.account-activity-list span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #cdd3e0; font-size: 13px; }
+.account-activity-list time { flex-shrink: 0; color: #8f95a2; font-size: 11px; }
+.profile-layout { grid-template-columns: 290px minmax(0,1fr); }
+.profile-summary { text-align: center; position: sticky; top: 86px; padding: 31px 24px 23px; }
+.profile-summary .account-avatar { margin: 0 auto 18px; width: 92px; height: 92px; border-radius: 28px; font-size: 36px; }
+.profile-summary h2 { overflow-wrap: anywhere; font-size: 23px; margin-bottom: 10px; }
+.profile-summary .account-badges { justify-content: center; }
+.profile-summary-bio { white-space: pre-wrap; overflow-wrap: anywhere; margin: 21px 0; color: #a3a9b6; font-size: 13px; line-height: 1.75; }
+.profile-summary-meta { display: flex; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border-soft); color: #a3a9b6; font-size: 11px; }
+.profile-summary-meta time { color: #d8dce7; }
+.profile-summary-stats { display: grid; grid-template-columns: 1fr 1fr; margin: 24px 0; gap: 12px; }
+.profile-summary-stats strong { display: block; font-size: 22px; font-weight: 500; }
+.profile-summary-stats span { display: block; margin-top: 4px; color: #959ba9; font-size: 11px; }
+.profile-form { padding: 0; }
+.profile-form-section { padding: 25px 28px; }
+.profile-form-section + .profile-form-section { border-top: 1px solid rgba(255,255,255,.065); }
+.profile-section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 21px; }
+.profile-section-title > svg { color: #9eb8ff; width: 18px; height: 18px; }
+.profile-section-title h2 { margin: 0; font-size: 15px; }
+.profile-field label { display: block; margin-bottom: 9px; font-weight: 500; font-size: 12px; color: #d4d9e5; }
+.profile-field + .profile-field { margin-top: 23px; }
+.profile-field small { color: #939aa9; font-size: 11px; display: block; margin-top: 8px; line-height: 1.6; }
+.profile-field textarea { resize: vertical; min-height: 120px; border-radius: 11px; line-height: 1.7; }
+.profile-upload { display: flex; align-items: center; gap: 17px; padding: 15px; border: 1px dashed rgba(158,184,255,.25); border-radius: 12px; background: rgba(78,125,255,.035); }
+.profile-upload .account-avatar { width: 58px; height: 58px; border-radius: 17px; font-size: 24px; }
+.profile-upload > div { min-width: 0; flex: 1; }
+.profile-upload input { display: block; max-width: 100%; font-size: 11px; color: #aab2c4; }
+.profile-upload input::file-selector-button { color: #c8d6ff; background: rgba(78,125,255,.1); border: 1px solid rgba(158,184,255,.2); padding: 7px 10px; border-radius: 7px; margin-right: 10px; cursor: pointer; }
+.profile-color { display: flex; align-items: center; gap: 13px; padding: 12px 14px; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; }
+.profile-color input[type="color"] { width: 40px; height: 35px; padding: 3px; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; background: transparent; cursor: pointer; }
+.profile-color span { font-size: 13px; overflow-wrap: anywhere; }
+.profile-notification { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; }
+.profile-notification strong { display: block; font-size: 12px; margin-bottom: 7px; }
+.profile-notification small { display: block; font-size: 11px; color: #959ca9; line-height: 1.6; }
+.profile-notification input { width: 35px; height: 20px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+.profile-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(255,255,255,.015); border-radius: 0 0 18px 18px; padding: 19px 28px; border-top: 1px solid rgba(255,255,255,.065); }
+.profile-form-actions > span { color: #858e9e; font-size: 11px; }
+.profile-form-actions .btn { min-width: 110px; }
+.account-shell a:focus-visible, .profile-form input:focus-visible { outline: 2px solid #7197ff; outline-offset: 3px; }
+@media (max-width: 1050px) {
+    .account-layout { grid-template-columns: 185px minmax(0,1fr); gap: 18px; }
+    .account-columns { grid-template-columns: 1fr; }
+    .account-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .account-stack > * + * { margin-top: 0; }
+    .profile-layout { grid-template-columns: 250px minmax(0,1fr); }
+    .account-stat { padding: 14px; }
+    .account-hero { flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+    .account-shell { padding-top: 23px; }
+    .account-heading { align-items: start; }
+    .account-heading h1 { font-size: 24px; }
+    .account-heading > .btn { white-space: nowrap; }
+    .account-layout, .profile-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+    .account-sidebar { position: static; display: flex; overflow-x: auto; gap: 4px; padding: 7px; border-radius: 12px; scrollbar-width: thin; }
+    .account-sidebar-label { display: none; }
+    .account-nav-link { flex: 0 0 auto; margin: 0; min-height: 38px; padding: 8px 10px; font-size: 12px; }
+    .account-nav-link svg { width: 15px; height: 15px; }
+    .account-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .account-hero { padding: 22px 19px; gap: 16px; }
+    .account-hero .account-avatar { width: 64px; height: 64px; border-radius: 19px; font-size: 26px; }
+    .account-identity h2 { font-size: 22px; }
+    .account-hero > .btn { width: 100%; margin-top: 2px; }
+    .account-panel { padding: 21px 19px; }
+    .profile-summary { position: static; padding: 26px 22px; }
+    .profile-summary .account-avatar { width: 76px; height: 76px; border-radius: 23px; }
+    .profile-summary-bio { margin: 17px 0; }
+    .profile-summary-stats { margin: 20px 0; }
+    .profile-form { padding: 0; }
+    .profile-form-section { padding: 23px 19px; }
+    .profile-form-actions { padding: 18px 19px; }
+    .account-stack { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+    .account-heading { flex-wrap: wrap; }
+    .account-heading > .btn { width: 100%; }
+    .account-hero { gap: 12px; }
+    .account-hero .account-avatar { width: 52px; height: 52px; border-radius: 16px; }
+    .account-detail { grid-template-columns: 75px minmax(0,1fr); }
+    .profile-form-actions { flex-wrap: wrap; }
+    .profile-form-actions .btn { width: 100%; }
+}
